@@ -296,6 +296,9 @@ func (s *Service) promoteFromWaitlistLocked(d *store.Data, voyageID string, slot
 	bk.SlotIndex = free[0]
 	bk.Status = domain.BookingFrozen
 	bk.FrozenAt = now
-	d.Waitlist = append(d.Waitlist[:best], d.Waitlist[best:]...)
+	// Remove the promoted entry so the same waitlist request cannot be promoted
+	// again (e.g. when the promoted booking is later cancelled, the freed slot
+	// must not be re-frozen for this same booking).
+	d.Waitlist = append(d.Waitlist[:best], d.Waitlist[best+1:]...)
 	return bk
 }
