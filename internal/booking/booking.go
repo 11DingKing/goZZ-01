@@ -296,6 +296,6 @@ func (s *Service) promoteFromWaitlistLocked(d *store.Data, voyageID string, slot
 	bk.SlotIndex = free[0]
 	bk.Status = domain.BookingFrozen
 	bk.FrozenAt = now
-	d.Waitlist = append(d.Waitlist[:best], d.Waitlist[best:]...)
+	d.Waitlist = append(d.Waitlist[:best], d.Waitlist[best+1:]...)
 	return bk
 }
